@@ -59,14 +59,14 @@ jobs:
 
       # Build and Push Nginx Image
       # - name: Build and Push Nginx Image
-        # uses: docker/build-push-action@v7
-        # with:
-          # context: ./nginx
-          # file: ./nginx/Dockerfile
-          # push: true
-          # tags: |
-            # ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker-nginx:latest
-            # ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker-nginx:${{ github.sha }}
+      # uses: docker/build-push-action@v7
+      # with:
+      # context: ./nginx
+      # file: ./nginx/Dockerfile
+      # push: true
+      # tags: |
+      # ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker-nginx:latest
+      # ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker-nginx:${{ github.sha }}
 
       # Upload JAR Artifact
       - name: Upload Reports
