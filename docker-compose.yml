@@ -52,19 +52,19 @@ services:
   # ============================================================
   # NGINX REVERSE PROXY
   # ============================================================
-  nginx:
-    build:
-      context: ./nginx
-    image: ankittripathidocker/expenses-tracker-nginx:latest
-    container_name: nginx-container
-    ports:
-      - "80:80"
-    depends_on:
-      java_app:
-        condition: service_started
-    networks:
-      - expenses-app-network
-    restart: unless-stopped
+  # nginx:
+    # build:
+      # context: ./nginx
+    # image: ankittripathidocker/expenses-tracker-nginx:latest
+    # container_name: nginx-container
+    # ports:
+      # - "80:80"
+    # depends_on:
+      # java_app:
+        # condition: service_started
+    # networks:
+      # - expenses-app-network
+    # restart: unless-stopped
 
 
 # ============================================================
