@@ -30,7 +30,7 @@ services:
   # ============================================================
   java_app:
     build: .
-    image: expenses-tracker
+    image: ankittripathidocker/expenses-tracker:latest
     container_name: ExpensesTrackerApp-container
     ports:
       - "8000:8080"
@@ -52,7 +52,7 @@ services:
   nginx:
     build:
       context: ./nginx
-    image: expenses-tracker-nginx
+    image: ankittripathidocker/expenses-tracker-nginx:latest
     container_name: nginx-container
     ports:
       - "80:80"
