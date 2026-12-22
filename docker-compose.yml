@@ -1,32 +1,33 @@
 services:
-
   # ============================================================
   # MYSQL DATABASE
   # ============================================================
   mysql:
-    image: mysql:latest
+    image: mysql:8.0
     container_name: mysql_container
-    ports:
-      - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: Test@123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: expenses_tracker
     volumes:
-      # - mysql-data:/var/lib/mysql
-
-      # Persist MySQL data using a bind mount
       - ./mysql-database:/var/lib/mysql
-    
     networks:
       - expenses-app-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pTest@123"]
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-uroot",
+          "-p${MYSQL_ROOT_PASSWORD}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
-
 
   # ============================================================
   # SPRING BOOT APPLICATION
@@ -35,12 +36,12 @@ services:
     build: .
     image: ankittripathidocker/expenses-tracker:latest
     container_name: ExpensesTrackerApp-container
-    ports:
-      - "8000:8080"
+    expose:
+      - "8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/expenses_tracker
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: Test@123
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     networks:
       - expenses-app-network
     depends_on:
@@ -48,34 +49,25 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-
   # ============================================================
   # NGINX REVERSE PROXY
   # ============================================================
-  # nginx:
-    # build:
-      # context: ./nginx
-    # image: ankittripathidocker/expenses-tracker-nginx:latest
-    # container_name: nginx-container
-    # ports:
-      # - "80:80"
-    # depends_on:
-      # java_app:
-        # condition: service_started
-    # networks:
-      # - expenses-app-network
-    # restart: unless-stopped
-
+  nginx:
+    image: nginx:stable-alpine
+    container_name: nginx-container
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - java_app
+    networks:
+      - expenses-app-network
+    restart: unless-stopped
 
 # ============================================================
 # NETWORK
 # ============================================================
 networks:
   expenses-app-network:
-
-
-# ============================================================
-# VOLUMES
-# ============================================================
-# volumes:
-  # mysql-data:
+    driver: bridge
