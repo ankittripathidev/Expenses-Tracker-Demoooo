@@ -12,10 +12,10 @@ services:
       MYSQL_ROOT_PASSWORD: Test@123
       MYSQL_DATABASE: expenses_tracker
     volumes:
-      - mysql-data:/var/lib/mysql
+      # - mysql-data:/var/lib/mysql
 
       # Persist MySQL data using a bind mount
-      # - ./mysql-database:/var/lib/mysql
+      - ./mysql-database:/var/lib/mysql
     
     networks:
       - expenses-app-network
@@ -77,5 +77,5 @@ networks:
 # ============================================================
 # VOLUMES
 # ============================================================
-volumes:
-  mysql-data:
+# volumes:
+  # mysql-data:
