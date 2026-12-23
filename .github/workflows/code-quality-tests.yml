@@ -8,12 +8,11 @@ on:
   workflow_call:
 
 jobs:
-  # ================================
-  # CODE QUALITY TESTING
-  # ================================
-
+  # ==========================================
+  # CODE QUALITY & TESTING
+  # ==========================================
   code-quality-tests:
-    name: Code Quality Testing
+    name: Code Quality & Testing
     runs-on: ubuntu-latest
 
     steps:
@@ -29,7 +28,7 @@ jobs:
           distribution: temurin
           cache: maven
 
-      # GIVE PERMISSION
+      # GIVE MAVEN WRAPPER PERMISSION
       - name: Give Maven Wrapper Permission
         run: chmod +x mvnw
 
@@ -37,18 +36,31 @@ jobs:
       - name: Check Code Formatting (Spotless)
         run: ./mvnw spotless:check
 
-      # RUN LINTER
+      # JAVA LINTING
       - name: Run Linter (Checkstyle)
         run: ./mvnw checkstyle:check
 
-      # BUILD
-      - name: Build with Maven
-        run: ./mvnw clean package -DskipTests
+      # MAVEN BUILD & TESTING
+      - name: Build and Test with Maven
+        run: ./mvnw clean verify
 
-  # =====================================
-  # SAST - CODE QUALITY
-  # =====================================
-  sast-check:
+      # ==========================================
+      # SONARQUBE CODE QUALITY ANALYSIS
+      # ==========================================
+
+      - name: SonarQube Analysis
+        run: |
+          ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  # ==========================================
+  # SAST - CODEQL
+  # ==========================================
+
+  codeql-scan:
     name: SAST - CodeQL
     runs-on: ubuntu-latest
 
@@ -61,11 +73,18 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
 
+      # JAVA SETUP
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v5
+        with:
+          java-version: "17"
+          distribution: temurin
+
       # INITIALIZE CODEQL
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: java
+          languages: java-kotlin
 
       # BUILD CODE
       - name: Autobuild
@@ -75,4 +94,4 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
-          category: "/languages:java"
+          category: "/language:java"
