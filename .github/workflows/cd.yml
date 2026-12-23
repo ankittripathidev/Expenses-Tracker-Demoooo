@@ -18,11 +18,12 @@ jobs:
       # Step 1: Checkout Code
       - name: Checkout Code
         uses: actions/checkout@v7
-    
 
-      # Step 2: Copy Environment File
-      - name: Copy .env File
-        run: cp /home/ubuntu/.env .env
+      # Step 2: Create and Copy Environment File
+      - name: Create .env File
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+        run: echo "MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD" > .env
 
       # Step 3: DockerHub Login
       - name: Login to Docker Hub
