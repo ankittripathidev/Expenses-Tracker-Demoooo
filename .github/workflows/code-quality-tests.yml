@@ -72,11 +72,13 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: java
+          languages: java-kotlin
+          # build-mode: autobuild
 
       # BUILD CODE
       - name: Autobuild
         uses: github/codeql-action/autobuild@v4
+        
 
       # PERFORM SECURITY ANALYSIS
       - name: Perform CodeQL Analysis
