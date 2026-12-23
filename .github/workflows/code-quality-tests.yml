@@ -1,0 +1,78 @@
+# ================================================================================
+# Goal (1) ━━━ Code Quality Testing & SAST (Static Application Security Testing)
+# ================================================================================
+
+name: Code-Quality-Testing
+
+on:
+  workflow_call:
+
+jobs:
+  # ================================
+  # CODE QUALITY TESTING
+  # ================================
+
+  code-quality-tests:
+    name: Code Quality Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # JAVA SETUP
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v5
+        with:
+          java-version: "17"
+          distribution: temurin
+          cache: maven
+
+      # GIVE PERMISSION
+      - name: Give Maven Wrapper Permission
+        run: chmod +x mvnw
+
+      # CODE FORMATTING
+      - name: Check Code Formatting (Spotless)
+        run: ./mvnw spotless:check
+
+      # RUN LINTER
+      - name: Run Linter (Checkstyle)
+        run: ./mvnw checkstyle:check
+
+      # BUILD
+      - name: Build with Maven
+        run: ./mvnw clean package -DskipTests
+
+  # =====================================
+  # SAST - CODE QUALITY
+  # =====================================
+  sast-check:
+    name: SAST - CodeQL
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # INITIALIZE CODEQL
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java
+
+      # BUILD CODE
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v4
+
+      # PERFORM SECURITY ANALYSIS
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/languages:java"

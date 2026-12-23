@@ -1,0 +1,24 @@
+# ===========================================================
+# Expenses-Tracker-App ━━━ Complete DevSecOps CI/CD Pipeline
+# ===========================================================
+
+name: DevSecOps-Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+# GLOBAL PERMISSIONS
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  # =======================================
+  # CI (Continuous Integration)
+  # =======================================
+  # (1) CODE QUALITY TESTING
+  code-quality-tests:
+    name: Code Quality Testing
+    uses: ./.github/workflows/code-quality-tests.yml
