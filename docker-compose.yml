@@ -9,7 +9,8 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: expenses_tracker
     volumes:
-      - ./mysql-database:/var/lib/mysql
+      # - ./mysql-database:/var/lib/mysql
+      - mysql-database:/var/lib/mysql
     networks:
       - expenses-app-network
     restart: unless-stopped
@@ -74,3 +75,9 @@ services:
 networks:
   expenses-app-network:
     driver: bridge
+
+# ============================================================
+# VOLUMES
+# ============================================================
+volumes:
+  mysql-database:
