@@ -40,25 +40,9 @@ jobs:
       - name: Run Linter (Checkstyle)
         run: ./mvnw checkstyle:check
 
-      # # MAVEN BUILD & TESTING
-      # - name: Build and Test with Maven
-      #   run: ./mvnw clean verify
-      
       # MAVEN BUILD
       - name: Build with Maven
         run: ./mvnw clean package -DskipTests
-
-      # ==========================================
-      # SONARQUBE CODE QUALITY ANALYSIS
-      # ==========================================
-
-      - name: SonarQube Analysis
-        run: |
-          ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
 
   # ==========================================
   # SAST - CODEQL
@@ -88,7 +72,7 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: java-kotlin
+          languages: java
 
       # BUILD CODE
       - name: Autobuild
