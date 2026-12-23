@@ -72,8 +72,8 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: java-kotlin
-          # build-mode: autobuild
+          languages: java
+          build-mode: autobuild
 
       # BUILD CODE
       - name: Autobuild
