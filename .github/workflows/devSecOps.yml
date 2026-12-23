@@ -23,8 +23,13 @@ jobs:
     name: Code Quality Testing
     uses: ./.github/workflows/code-quality-tests.yml
 
-
   # (2) SECRET SCANNING
   secret-scanning:
     name: Secret Scanning
     uses: ./.github/workflows/secret-scanning.yml
+  
+
+  # (3) DEPENDENCY SECURITY SCAN
+  dependency-scan:
+    name: Dependency Security Scan
+    uses: ./.github/workflows/dependencies-scan.yml
