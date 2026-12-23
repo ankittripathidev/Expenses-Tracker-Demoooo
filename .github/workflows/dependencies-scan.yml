@@ -32,7 +32,6 @@ jobs:
         run: |
           ./mvnw org.owasp:dependency-check-maven:13.1.0:check \
             -DnvdApiKeyEnvironmentVariable=NVD_API_KEY \
-            -DnvdApiDelay=5000 \
             -DfailBuildOnCVSS=7
 
       # UPLOAD REPORT
