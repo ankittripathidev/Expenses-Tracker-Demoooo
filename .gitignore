@@ -38,3 +38,5 @@ mysql-database
 # ENV
 .env
 
+.demo
+

@@ -1,10 +1,10 @@
 name: CI
 
 on:
-  workflow_call: 
-  # push:
-    # branches:
-      # - main
+  push:
+    branches:
+      - main
+  workflow_call:
 
 permissions:
   contents: read
@@ -24,8 +24,8 @@ jobs:
           distribution: temurin
           cache: maven
 
-      - name: Give Maven Wrapper Permission
-        run: chmod +x mvnw
+      # - name: Give Maven Wrapper Permission
+      # run: chmod +x mvnw
 
       - name: Check Code Formatting (Spotless)
         run: ./mvnw spotless:check
@@ -56,14 +56,13 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker:${{ github.sha }}
 
       # Upload JAR Artifact
       - name: Upload Reports
         uses: actions/upload-artifact@v7
         with:
           name: spring-boot-app
-          path: target/*.jar
+          path: target/
           retention-days: 30
 
   # ==========================================
