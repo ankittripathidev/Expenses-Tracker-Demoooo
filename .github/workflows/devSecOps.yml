@@ -42,8 +42,9 @@ jobs:
     uses: ./.github/workflows/test-stage.yml
 
   # (3) Security-Stage
-  # security-stage:
-    # uses: ./github/workflows/security-stage.yml
+  security-scan:
+    uses: ./.github/workflows/security-scan.yml
+    secrets: inherit
 
   # (4) Docker Build-Stage
   # docker-build:
