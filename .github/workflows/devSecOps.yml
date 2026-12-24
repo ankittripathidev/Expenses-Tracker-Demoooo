@@ -41,8 +41,8 @@ jobs:
 
   # (5) Docker Push-Stage
   # docker-push:
-  # uses: ./github/workflows/push-stage.yml
+  # uses: ./.github/workflows/push-stage.yml
 
   # (6) DAST Stage
   # dast-stage:
-  # uses: ./github/workflows
+  # uses: ./.github/workflows

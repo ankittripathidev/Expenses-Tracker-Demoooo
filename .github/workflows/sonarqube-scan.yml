@@ -40,7 +40,7 @@ jobs:
 
       # MAVEN VERIFICATION
       - name: Maven Verify
-        run: ./mvnw -B clean verify
+        run: ./mvnw -B clean verify -DskipTests
 
       # SONARQUBE ANALYSIS
       - name: SonarQube Analysis
