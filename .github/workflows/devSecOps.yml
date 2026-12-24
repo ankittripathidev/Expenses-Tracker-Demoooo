@@ -25,8 +25,8 @@ jobs:
 
   # (2) SECRET SCANNING
   secret-scanning:
-  name: Secret Scanning
-  uses: ./.github/workflows/secret-scanning.yml
+    name: Secret Scanning
+    uses: ./.github/workflows/secret-scanning.yml
 
   # (3) DEPENDENCY SECURITY SCAN
   # dependency-scan:
