@@ -1,0 +1,46 @@
+# ===================================
+# Goal (1) - Code Quality Tests
+# ===================================
+
+name: Code-Quality-Tests
+
+on:
+  workflow_call:
+
+jobs:
+  # ==============================
+  # CODE QUALITY AND TESTING JOB
+  # ==============================
+
+  code-quality-and-tests:
+    name: Code Quality and Maven Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # JAVA SETUP
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v6
+        with:
+          java-version: "17"
+          distribution: temurin
+          cache: maven
+
+      # MAVEN WRAPPER PERMISSION
+      - name: Give Maven Wrapper Permission
+        run: chmod +x mvnw
+
+      # CODE FORMATTING - SPOTLESS
+      - name: Check Code Formatting (Spotless)
+        run: ./mvnw -B spotless:check
+
+      # JAVA CODE QUALITY - CHECKSTYLE
+      - name: Run Linter (Checkstyle)
+        run: ./mvnw -B checkstyle:check
+
+      # MAVEN BUILD, UNIT TESTS AND VERIFICATION
+      - name: Maven Verify
+        run: ./mvnw -B clean verify
