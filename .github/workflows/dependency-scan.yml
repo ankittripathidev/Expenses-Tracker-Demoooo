@@ -1,5 +1,5 @@
 # ==========================================
-# SECURITY SCANNING - TRIVY FILESYSTEM
+#  Goal (3) ━━━  Dependency Security Scan
 # ==========================================
 
 name: Trivy-Filesystem-Scan
