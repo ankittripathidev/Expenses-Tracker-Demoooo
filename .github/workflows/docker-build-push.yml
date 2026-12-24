@@ -30,7 +30,7 @@ jobs:
 
       # 3. SETUP DOCKER BUILDX
       - name: Setup Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       # 4. BUILD DOCKER IMAGE
       - name: Build Docker Image
