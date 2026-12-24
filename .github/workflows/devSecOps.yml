@@ -38,7 +38,7 @@ jobs:
     uses: ./.github/workflows/code-stage.yml
 
   # (2) Test Stage
-  test.stage:
+  test-stage:
     uses: ./.github/workflows/test-stage.yml
 
   # (3) Security-Stage
