@@ -41,7 +41,10 @@ jobs:
 
   # (5) Docker Build, Scan Push
   docker-build-push:
+    name: Docker-Build, Security-Scan, Push-Docker-Images
     uses: ./.github/workflows/docker-build-push.yml
+    with:
+      image_repo: ankittripathidocker/expenses-tracker
     secrets: inherit
 
   # (6) DAST Stage
