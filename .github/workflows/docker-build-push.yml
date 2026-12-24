@@ -47,6 +47,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ inputs.image_repo }}:${{ github.sha }}
+          version: 'v0.77.0'
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
