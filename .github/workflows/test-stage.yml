@@ -59,4 +59,4 @@ jobs:
             target/surefire-reports/
             target/failsafe-reports/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 5
