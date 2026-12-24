@@ -20,19 +20,18 @@ jobs:
   # =======================================
   # (1) CODE QUALITY TESTING
   # code-quality-tests:
-    # name: Code Quality Testing
-    # uses: ./.github/workflows/code-quality-tests.yml
+  # name: Code Quality Testing
+  # uses: ./.github/workflows/code-quality-tests.yml
 
   # (2) SECRET SCANNING
   # secret-scanning:
-    # name: Secret Scanning
-    # uses: ./.github/workflows/secret-scanning.yml
-  
+  # name: Secret Scanning
+  # uses: ./.github/workflows/secret-scanning.yml
 
   # (3) DEPENDENCY SECURITY SCAN
   # dependency-scan:
-    # name: Dependency Security Scan
-    # uses: ./.github/workflows/dependencies-scan.yml
+  # name: Dependency Security Scan
+  # uses: ./.github/workflows/dependencies-scan.yml
 
   # (1) Code Stage
   code-stage:
@@ -41,3 +40,19 @@ jobs:
   # (2) Test Stage
   test.stage:
     uses: .github/workflows/test-stage.yml
+
+  # (3) Security-Stage
+  security-stage:
+    uses: ./github/workflows/security-stage.yml
+
+  # (4) Docker Build-Stage
+  docker-build:
+    uses: ./github/workflows/build-stage.yml
+
+  # (5) Docker Push-Stage
+  docker-push:
+    uses: ./github/workflows/push-stage.yml
+  
+  # (6) DAST Stage
+  dast-stage:
+    uses: ./github/workflows
