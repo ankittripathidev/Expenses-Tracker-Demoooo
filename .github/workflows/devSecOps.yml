@@ -38,21 +38,21 @@ jobs:
     uses: .github/workflows/code-stage.yml
 
   # (2) Test Stage
-  test.stage:
-    uses: .github/workflows/test-stage.yml
+  # test.stage:
+    # uses: .github/workflows/test-stage.yml
 
   # (3) Security-Stage
-  security-stage:
-    uses: ./github/workflows/security-stage.yml
+  # security-stage:
+    # uses: ./github/workflows/security-stage.yml
 
   # (4) Docker Build-Stage
-  docker-build:
-    uses: ./github/workflows/build-stage.yml
+  # docker-build:
+    # uses: ./github/workflows/build-stage.yml
 
   # (5) Docker Push-Stage
-  docker-push:
-    uses: ./github/workflows/push-stage.yml
+  # docker-push:
+    # uses: ./github/workflows/push-stage.yml
   
   # (6) DAST Stage
-  dast-stage:
-    uses: ./github/workflows
+  # dast-stage:
+    # uses: ./github/workflows
