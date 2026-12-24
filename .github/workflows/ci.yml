@@ -54,14 +54,13 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/expenses-tracker:latest
 
       # Upload JAR Artifact
       - name: Upload Reports
         uses: actions/upload-artifact@v7
         with:
-          name: spring-boot-app
+          name: java-app
           path: target/
           retention-days: 30
 
