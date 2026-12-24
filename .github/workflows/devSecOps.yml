@@ -33,22 +33,11 @@ jobs:
     name: Dependency Security Scan
     uses: ./.github/workflows/dependency-scan.yml
 
-  # (1) Code Stage
-  # code-stage:
-    # uses: ./.github/workflows/code-stage.yml
-
-  # (2) Test Stage
-  # test-stage:
-    # uses: ./.github/workflows/test-stage.yml
-
-  # (3) Security-Stage
-  # security-scan:
-    # uses: ./.github/workflows/security-scan.yml
-    # secrets: inherit
-
-  # (4) Docker Build-Stage
-  # docker-build:
-  # uses: ./github/workflows/build-stage.yml
+  # (4) SonarQube Analysis
+  sonarqube-analysis:
+    name: SonarQube Vuln Analysis
+    uses: ./github/workflows/sonarqube-scan.yml
+    secrets: inherit
 
   # (5) Docker Push-Stage
   # docker-push:
