@@ -43,7 +43,7 @@ jobs:
 
       # MAVEN BUILD, UNIT TESTS AND VERIFICATION
       - name: Maven Verify
-        run: ./mvnw -B clean verify  -DskipTests
+        run: ./mvnw -B clean verify
       
       # MAVEN BUILD
       # - name: Build with Maven
