@@ -47,7 +47,3 @@ jobs:
       # 6. Checkstyle - Code Quality
       - name: Checkstyle Scan
         run: ./mvnw -B checkstyle:check
-      
-      # 7. MAVEN BUILD
-      - name: Build with Maven
-        run: ./mvnw clean package
