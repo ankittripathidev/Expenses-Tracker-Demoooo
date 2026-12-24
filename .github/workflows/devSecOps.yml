@@ -24,9 +24,9 @@ jobs:
     uses: ./.github/workflows/code-quality-tests.yml
 
   # (2) SECRET SCANNING
-  # secret-scanning:
-  # name: Secret Scanning
-  # uses: ./.github/workflows/secret-scanning.yml
+  secret-scanning:
+  name: Secret Scanning
+  uses: ./.github/workflows/secret-scanning.yml
 
   # (3) DEPENDENCY SECURITY SCAN
   # dependency-scan:
