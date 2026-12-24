@@ -1,0 +1,68 @@
+# ==============================================================================
+# Goal (4 & 5) - Docker Build, Security Scan and Push to DockerHub
+# ==============================================================================
+
+name: Docker-Build-Push
+
+on:
+  workflow_call:
+    inputs:
+      image_repo:
+        required: true
+        type: string
+
+jobs:
+  build-scan-push:
+    name: Docker Build, Scan and Push
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # 2. DOCKERFILE LINTING
+      - name: Lint Dockerfile
+        uses: hadolint/hadolint-action@v3.5.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: warning
+
+      # 3. SETUP DOCKER BUILDX
+      # - name: Setup Docker Buildx
+        # uses: docker/setup-buildx-action@v3
+
+      # 4. BUILD DOCKER IMAGE
+      - name: Build Docker Image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: |
+            ${{ inputs.image_repo }}:${{ github.sha }}
+            ${{ inputs.image_repo }}:latest
+
+      # 5. TRIVY IMAGE SCANNING
+      - name: Scan Docker Image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ inputs.image_repo }}:${{ github.sha }}
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
+      
+
+      # 6. DOCKER HUB LOGIN
+      - name: Docker Hub Login
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # 7. PUSH DOCKER IMAGE
+      - name: Push Docker Image
+        run: |
+          docker push ${{ inputs.image_repo }}:${{ github.sha }}
+          docker push ${{ inputs.image_repo }}:latest

@@ -39,9 +39,10 @@ jobs:
     uses: ./.github/workflows/sonarqube-scan.yml
     secrets: inherit
 
-  # (5) Docker Push-Stage
-  # docker-push:
-  # uses: ./.github/workflows/push-stage.yml
+  # (5) Docker Build, Scan Push
+  docker-build-push:
+    uses: ./.github/workflows/docker-build-push.yml
+    secrets: inherit
 
   # (6) DAST Stage
   # dast-stage:
