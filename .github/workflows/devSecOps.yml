@@ -36,7 +36,7 @@ jobs:
   # (4) SonarQube Analysis
   sonarqube-analysis:
     name: SonarQube Vuln Analysis
-    uses: ./github/workflows/sonarqube-scan.yml
+    uses: ./.github/workflows/sonarqube-scan.yml
     secrets: inherit
 
   # (5) Docker Push-Stage
