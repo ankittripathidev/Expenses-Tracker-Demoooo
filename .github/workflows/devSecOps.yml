@@ -19,10 +19,9 @@ jobs:
   # CI (Continuous Integration)
   # =======================================
   # (1) CODE QUALITY TESTING
-  code-quality-tests:
-    name: Code Quality Testing
+  # code-quality-tests:
+    # name: Code Quality Testing
     # uses: ./.github/workflows/code-quality-tests.yml
-    uses: ./.github/workflows/code-test.yml
 
   # (2) SECRET SCANNING
   # secret-scanning:
@@ -34,3 +33,11 @@ jobs:
   # dependency-scan:
     # name: Dependency Security Scan
     # uses: ./.github/workflows/dependencies-scan.yml
+
+  # (1) Code Stage
+  code-stage:
+    uses: .github/workflows/code-stage.yml
+
+  # (2) Test Stage
+  test.stage:
+    uses: .github/workflows/test-stage.yml
