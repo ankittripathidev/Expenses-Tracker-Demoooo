@@ -1,0 +1,43 @@
+# ==========================================
+# SECURITY SCANNING - TRIVY FILESYSTEM
+# ==========================================
+
+name: Trivy-Filesystem-Scan
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-fs:
+    name: Trivy Filesystem Vulnerability Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      # CHECKOUT SOURCE CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # TRIVY FILESYSTEM SCAN
+      - name: Trivy Filesystem Scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          format: table
+          output: trivy-fs-report.txt
+
+      # UPLOAD SECURITY REPORT
+      - name: Upload Trivy Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-filesystem-report
+          path: trivy-fs-report.txt
+          if-no-files-found: ignore
+          retention-days: 5
