@@ -1,0 +1,38 @@
+
+name: Deploy-EC2
+
+on:
+  workflow_call:
+    inputs:
+      image_repo:
+        required: true
+        type: string
+    
+
+jobs:
+  deploy:
+    name: Deploy to EC2
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Docker Hub Login
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Pull and Deploy Docker Image
+        env:
+          IMAGE_REF: ${{ inputs.image_repo }}@${{ inputs.image_digest }}
+        run: |
+          docker pull "$IMAGE_REF"
+
+          APP_IMAGE="$IMAGE_REF" docker compose \
+            -f deploy/docker-compose.staging.yml up -d --wait
+
+      - name: Verify Deployment
+        run: |
+          docker compose -f deploy/docker-compose.staging.yml ps

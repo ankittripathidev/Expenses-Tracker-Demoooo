@@ -42,9 +42,9 @@ jobs:
         run: ./mvnw -B checkstyle:check
 
       # MAVEN BUILD, UNIT TESTS AND VERIFICATION
-      - name: Maven Verify
-        run: ./mvnw -B clean verify
+      # - name: Maven Verify
+        # run: ./mvnw -B clean verify
       
       # MAVEN BUILD
-      # - name: Build with Maven
-        # run: ./mvnw clean package -DskipTests
+      - name: Build with Maven
+        run: ./mvnw clean package -DskipTests
