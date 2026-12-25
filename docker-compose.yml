@@ -27,8 +27,7 @@ services:
   # ============================================================
   java_app:
     build: .
-    # image: ankittripathidocker/expenses-tracker:latest
-    image: expenses-tracker
+    image: ankittripathidocker/expenses-tracker:latest
     container_name: ExpensesTrackerApp-container
     ports:
       - 8080:8080
