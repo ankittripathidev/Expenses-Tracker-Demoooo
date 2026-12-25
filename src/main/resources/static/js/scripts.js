@@ -21,16 +21,6 @@ window.addEventListener("DOMContentLoaded", () => {
   // Shrink navbar on scroll
   document.addEventListener("scroll", navbarShrink);
 
-  // Initialize Bootstrap ScrollSpy
-  const mainNav = document.querySelector("#mainNav");
-
-  if (mainNav) {
-    new bootstrap.ScrollSpy(document.body, {
-      target: "#mainNav",
-      rootMargin: "0px 0px -40%",
-    });
-  }
-
   // Collapse responsive navbar after clicking a navigation link
   const navbarToggler = document.querySelector(".navbar-toggler");
 
