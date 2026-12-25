@@ -5,8 +5,10 @@ services:
   mysql:
     image: mysql:8.0
     container_name: mysql_container
+    ports:
+      - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_PASSWORD: Test@123
       MYSQL_DATABASE: expenses_tracker
     volumes:
       - mysql-database:/var/lib/mysql
@@ -14,7 +16,7 @@ services:
       - expenses-app-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pTest@123"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -25,14 +27,15 @@ services:
   # ============================================================
   java_app:
     build: .
-    image: ankittripathidocker/expenses-tracker:latest
+    # image: ankittripathidocker/expenses-tracker:latest
+    image: expenses-tracker
     container_name: ExpensesTrackerApp-container
     ports:
       - 8080:8080
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/expenses_tracker
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      SPRING_DATASOURCE_PASSWORD: Test@123
     networks:
       - expenses-app-network
     depends_on:

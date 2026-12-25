@@ -1,3 +1,4 @@
+
 package com.SpringBootMVC.ExpensesTracker.security;
 
 import com.SpringBootMVC.ExpensesTracker.service.UserService;
@@ -18,10 +19,12 @@ public class SecurityConfig {
   }
 
   @Bean
-  public DaoAuthenticationProvider authenticationProvider(UserService userService) {
-    DaoAuthenticationProvider auth = new DaoAuthenticationProvider();
-    auth.setUserDetailsService(userService);
-    auth.setPasswordEncoder(passwordEncoder());
+  public DaoAuthenticationProvider authenticationProvider(
+      UserService userService, BCryptPasswordEncoder passwordEncoder) {
+
+    DaoAuthenticationProvider auth = new DaoAuthenticationProvider(userService);
+    auth.setPasswordEncoder(passwordEncoder);
+
     return auth;
   }
 
@@ -29,21 +32,16 @@ public class SecurityConfig {
   public SecurityFilterChain securityFilterChain(
       HttpSecurity http, AuthenticationSuccessHandler customAuthenticationSuccessHandler)
       throws Exception {
+
     http.authorizeHttpRequests(
             config ->
                 config
-                    .requestMatchers("/css/**")
-                    .permitAll()
-                    .requestMatchers("/assets/**")
-                    .permitAll()
-                    .requestMatchers("/js/**")
-                    .permitAll()
-                    .requestMatchers("/")
-                    .permitAll()
-                    .requestMatchers("/showRegistrationForm")
-                    .permitAll()
-                    .requestMatchers("/processRegistration")
-                    .permitAll()
+                    .requestMatchers("/css/**").permitAll()
+                    .requestMatchers("/assets/**").permitAll()
+                    .requestMatchers("/js/**").permitAll()
+                    .requestMatchers("/").permitAll()
+                    .requestMatchers("/showRegistrationForm").permitAll()
+                    .requestMatchers("/processRegistration").permitAll()
                     .anyRequest()
                     .authenticated())
         .formLogin(
@@ -53,7 +51,12 @@ public class SecurityConfig {
                     .successHandler(customAuthenticationSuccessHandler)
                     .permitAll())
         .logout(
-            logout -> logout.permitAll().logoutUrl("/logout").logoutSuccessUrl("/showLoginPage"));
+            logout ->
+                logout
+                    .permitAll()
+                    .logoutUrl("/logout")
+                    .logoutSuccessUrl("/showLoginPage"));
+
     return http.build();
   }
 }
