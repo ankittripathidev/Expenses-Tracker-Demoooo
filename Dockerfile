@@ -25,9 +25,10 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:25-jre
 
 
-# Update Ubuntu packages to patched versions
+# Update Ubuntu packages and remove unused Pebble binary
 RUN apt-get update \
     && apt-get upgrade -y \
+    && rm -f /usr/bin/pebble \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
