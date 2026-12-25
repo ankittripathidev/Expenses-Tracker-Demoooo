@@ -28,10 +28,10 @@ jobs:
     name: Secret Scanning
     uses: ./.github/workflows/secret-scanning.yml
 
-  # (3) DEPENDENCY SECURITY SCAN
-  dependency-scan:
-    name: Dependency Security Scan
-    uses: ./.github/workflows/dependency-scan.yml
+  # (3) SECURITY SCAN (SAST)
+  security-scan:
+    name: Security Scan tests
+    uses: ./.github/workflows/security-scan.yml
 
   # (4) SonarQube Analysis
   sonarqube-analysis:
