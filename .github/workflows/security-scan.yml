@@ -1,8 +1,8 @@
 # ==========================================
-# Goal (3) ━━━ Dependency Security Scan
+# Goal (4) Security Scan - CodeQL + Trivy
 # ==========================================
 
-name: Trivy-Filesystem-Scan
+name: Security-Scan
 
 on:
   workflow_call:
@@ -11,6 +11,42 @@ permissions:
   contents: read
 
 jobs:
+
+  # ==========================================
+  # SAST - CODEQL
+  # ==========================================
+
+  codeql-scan:
+    name: SAST - CodeQL
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # INITIALIZE CODEQL
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java
+          build-mode: autobuild
+
+      # PERFORM SECURITY ANALYSIS
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:java"
+
+
+  # ==========================================
+  # DEPENDENCY SECURITY SCAN - TRIVY
+  # ==========================================
+
   trivy-fs:
     name: Trivy Filesystem Vulnerability Scan
     runs-on: ubuntu-latest
@@ -48,7 +84,6 @@ jobs:
           scan-type: "fs"
           scan-ref: "."
           scanners: "vuln,misconfig"
-          # severity: "LOW,MEDIUM,HIGH,CRITICAL"
           severity: "HIGH,CRITICAL"
           exit-code: "0"
           format: "table"

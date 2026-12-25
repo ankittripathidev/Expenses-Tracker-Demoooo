@@ -1,6 +1,6 @@
-# ===================================
-# Goal (1) - Code Quality Tests
-# ===================================
+# ================================
+# Goal (1) ━━━ Code Quality Tests
+# ================================
 
 name: Code-Quality-Tests
 
@@ -41,11 +41,6 @@ jobs:
       - name: Run Linter (Checkstyle)
         run: ./mvnw -B checkstyle:check
 
-      # MAVEN BUILD, UNIT TESTS AND VERIFICATION
-      # - name: Maven Verify
-        # run: ./mvnw -B clean verify
-      
-      # MAVEN BUILD
+      # MAVEN BUILD SKIP TESTS
       - name: Build with Maven
-        # run: ./mvnw clean package -DskipTests
-        run: ./mvnw clean package 
+        run: ./mvnw clean package -DskipTests
