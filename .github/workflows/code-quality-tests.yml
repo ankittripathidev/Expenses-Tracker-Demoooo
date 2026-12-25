@@ -47,4 +47,5 @@ jobs:
       
       # MAVEN BUILD
       - name: Build with Maven
-        run: ./mvnw clean package -DskipTests
+        # run: ./mvnw clean package -DskipTests
+        run: ./mvnw clean package 
