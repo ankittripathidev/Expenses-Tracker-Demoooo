@@ -1,4 +1,3 @@
-
 package com.SpringBootMVC.ExpensesTracker.security;
 
 import com.SpringBootMVC.ExpensesTracker.service.UserService;
@@ -33,29 +32,29 @@ public class SecurityConfig {
       HttpSecurity http, AuthenticationSuccessHandler customAuthenticationSuccessHandler)
       throws Exception {
 
-    http.authorizeHttpRequests(
-            config ->
-                config
-                    .requestMatchers("/css/**").permitAll()
-                    .requestMatchers("/assets/**").permitAll()
-                    .requestMatchers("/js/**").permitAll()
-                    .requestMatchers("/").permitAll()
-                    .requestMatchers("/showRegistrationForm").permitAll()
-                    .requestMatchers("/processRegistration").permitAll()
-                    .anyRequest()
-                    .authenticated())
-        .formLogin(
-            form ->
-                form.loginPage("/showLoginPage")
-                    .loginProcessingUrl("/authenticateTheUser")
-                    .successHandler(customAuthenticationSuccessHandler)
-                    .permitAll())
+    http.authorizeHttpRequests(config ->
+            config
+                .requestMatchers("/css/**")
+                .permitAll()
+                .requestMatchers("/assets/**")
+                .permitAll()
+                .requestMatchers("/js/**")
+                .permitAll()
+                .requestMatchers("/")
+                .permitAll()
+                .requestMatchers("/showRegistrationForm")
+                .permitAll()
+                .requestMatchers("/processRegistration")
+                .permitAll()
+                .anyRequest()
+                .authenticated())
+        .formLogin(form ->
+            form.loginPage("/showLoginPage")
+                .loginProcessingUrl("/authenticateTheUser")
+                .successHandler(customAuthenticationSuccessHandler)
+                .permitAll())
         .logout(
-            logout ->
-                logout
-                    .permitAll()
-                    .logoutUrl("/logout")
-                    .logoutSuccessUrl("/showLoginPage"));
+            logout -> logout.permitAll().logoutUrl("/logout").logoutSuccessUrl("/showLoginPage"));
 
     return http.build();
   }
