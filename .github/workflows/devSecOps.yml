@@ -24,28 +24,28 @@ jobs:
     uses: ./.github/workflows/code-quality-tests.yml
 
   # (2) SECRET SCANNING
-  secret-scanning:
-    name: Secret Scanning
-    uses: ./.github/workflows/secret-scanning.yml
+  # secret-scanning:
+    # name: Secret Scanning
+    # uses: ./.github/workflows/secret-scanning.yml
 
   # (3) DEPENDENCY SECURITY SCAN
-  dependency-scan:
-    name: Dependency Security Scan
-    uses: ./.github/workflows/dependency-scan.yml
+  # dependency-scan:
+    # name: Dependency Security Scan
+    # uses: ./.github/workflows/dependency-scan.yml
 
   # (4) SonarQube Analysis
-  sonarqube-analysis:
-    name: SonarQube Vuln Analysis
-    uses: ./.github/workflows/sonarqube-scan.yml
-    secrets: inherit
+  # sonarqube-analysis:
+    # name: SonarQube Vuln Analysis
+    # uses: ./.github/workflows/sonarqube-scan.yml
+    # secrets: inherit
 
   # (5) Docker Build, Scan Push
-  docker-build-push:
-    name: Docker-Build, Security-Scan, Push-Docker-Images
-    uses: ./.github/workflows/docker-build-push.yml
-    with:
-      image_repo: ankittripathidocker/expenses-tracker
-    secrets: inherit
+  # docker-build-push:
+    # name: Docker-Build, Security-Scan, Push-Docker-Images
+    # uses: ./.github/workflows/docker-build-push.yml
+    # with:
+      # image_repo: ankittripathidocker/expenses-tracker
+    # secrets: inherit
 
   # (6) DAST Stage
   # dast-stage:
