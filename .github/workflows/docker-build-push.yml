@@ -53,7 +53,7 @@ jobs:
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
-          severity: 'LOW'
+          # severity: 'LOW'
       
 
       # 6. DOCKER HUB LOGIN
