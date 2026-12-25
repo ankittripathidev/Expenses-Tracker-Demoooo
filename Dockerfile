@@ -24,6 +24,13 @@ RUN mvn clean package -DskipTests
 # Java 17 runtime image for running the JAR
 FROM eclipse-temurin:25-jre
 
+
+# Update Ubuntu packages to patched versions
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 # Set working directory inside the container
 WORKDIR /app
 
