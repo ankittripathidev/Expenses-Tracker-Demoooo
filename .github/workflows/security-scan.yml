@@ -45,7 +45,7 @@ jobs:
   # DEPENDENCY SECURITY SCAN - TRIVY
   # ==========================================
   trivy-fs:
-    name: Trivy Filesystem Vulnerability Scan
+    name: Trivy Vulnerability Scan
     runs-on: ubuntu-latest
 
     steps:
