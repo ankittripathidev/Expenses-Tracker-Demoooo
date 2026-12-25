@@ -28,7 +28,7 @@ jobs:
     name: Secret Scanning
     uses: ./.github/workflows/secret-scanning.yml
 
-  # (3) SECURITY SCAN (SAST)
+  # (3) SECURITY SCAN (SAST + TRIVY)
   security-scan:
     name: Security Scan tests
     uses: ./.github/workflows/security-scan.yml

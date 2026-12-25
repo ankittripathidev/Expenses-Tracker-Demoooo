@@ -1,8 +1,8 @@
-# ==========================================
-# Goal (4) Security Scan - CodeQL + Trivy
-# ==========================================
+# =======================================================================
+# Goal (3) ━━━ SAST (CodeQL) + Filesystem Vulnerability Scanning (Trivy)
+# =======================================================================
 
-name: Security-Scan
+name: Security-Scanning
 
 on:
   workflow_call:
@@ -11,11 +11,9 @@ permissions:
   contents: read
 
 jobs:
-
   # ==========================================
   # SAST - CODEQL
   # ==========================================
-
   codeql-scan:
     name: SAST - CodeQL
     runs-on: ubuntu-latest
@@ -46,7 +44,6 @@ jobs:
   # ==========================================
   # DEPENDENCY SECURITY SCAN - TRIVY
   # ==========================================
-
   trivy-fs:
     name: Trivy Filesystem Vulnerability Scan
     runs-on: ubuntu-latest
