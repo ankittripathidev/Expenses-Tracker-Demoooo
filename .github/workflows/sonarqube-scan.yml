@@ -1,13 +1,6 @@
-# ==============================================================================
-# Goal (3) - SonarQube Analysis
-# ==============================================================================
-# Purpose:
-#   1. Checkout source code.
-#   2. Setup Java.
-#   3. Run Maven verification.
-#   4. Analyze code using SonarQube.
-#   5. Check the SonarQube Quality Gate.
-# ==============================================================================
+# ===========================================
+# Goal (4)  ━━━ Analyze code using SonarQube
+# ===========================================
 
 name: SonarQube-Analysis
 
