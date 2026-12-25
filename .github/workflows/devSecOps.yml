@@ -50,7 +50,7 @@ jobs:
     name: Deploy to EC2
     needs:
       - docker-build-push
-    uses: ./.github/workflows/deploy-ec2.yml
+    uses: ./.github/workflows/deploy.yml
     secrets: inherit
 
   # (6) DAST Stage
