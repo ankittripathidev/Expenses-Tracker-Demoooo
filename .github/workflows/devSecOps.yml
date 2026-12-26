@@ -1,8 +1,8 @@
-# ===========================================================
-# Expenses-Tracker-App ━━━ Complete DevSecOps CI/CD Pipeline
-# ===========================================================
+# ===========================================================================
+# Expenses-Tracker-App ━━━ Complete DevSecOps GitHub-Actions CI/CD Pipeline
+# ===========================================================================
 
-name: DevSecOps-Pipeline
+name: DevSecOps-CI/CD-Pipeline
 
 on:
   push:
@@ -15,23 +15,26 @@ permissions:
   security-events: write
 
 jobs:
-  # =======================================
-  # CI (Continuous Integration)
-  # =======================================
+  # ===============================
+  # CI ━━━ (Continuous Integration)
+  # ===============================
   # (1) CODE QUALITY TESTING
   code-quality-tests:
     name: Code Quality Testing
     uses: ./.github/workflows/code-quality-tests.yml
+
 
   # (2) SECRET SCANNING
   secret-scanning:
     name: Secret Scanning
     uses: ./.github/workflows/secret-scanning.yml
 
+
   # (3) SECURITY SCAN (SAST + TRIVY)
   security-scan:
     name: Security Scan tests
     uses: ./.github/workflows/security-scan.yml
+
 
   # (4) SonarQube Analysis
   sonarqube-analysis:
@@ -39,12 +42,17 @@ jobs:
     uses: ./.github/workflows/sonarqube-scan.yml
     secrets: inherit
 
+
   # (5) Docker Build, Scan Push
   docker-build-push:
     name: Docker-Build, Security-Scan, Push-Docker-Images
     uses: ./.github/workflows/docker-build-push.yml
     secrets: inherit
 
+
+  # ===============================
+  # CD ━━━  (Continuous Deployment
+  # ================================
   # (6) Deployment to EC2
   deploy:
     name: Deploy to EC2
@@ -53,6 +61,11 @@ jobs:
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
 
-  # (6) DAST Stage
-  # dast-stage:
-  # uses: ./.github/workflows
+
+  # (7) DAST-SCAN
+  dast-scan:
+    name: DAST - OWASP ZAP
+    needs:
+      - deploy
+    uses: ./.github/workflows/dast-scan.yml
+    secrets: inherit
